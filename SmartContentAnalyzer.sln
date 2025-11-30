@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35913.81 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartConent.API", "SmartConent.API\SmartConent.API.csproj", "{8C12A09C-D0A9-4832-B5FF-F413BA00FEEF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartContent.Web", "SmartContent.Web\SmartContent.Web.csproj", "{5DC24E99-8E76-4574-B389-B32EEA912ED1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C12A09C-D0A9-4832-B5FF-F413BA00FEEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C12A09C-D0A9-4832-B5FF-F413BA00FEEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C12A09C-D0A9-4832-B5FF-F413BA00FEEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C12A09C-D0A9-4832-B5FF-F413BA00FEEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5DC24E99-8E76-4574-B389-B32EEA912ED1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DC24E99-8E76-4574-B389-B32EEA912ED1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DC24E99-8E76-4574-B389-B32EEA912ED1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DC24E99-8E76-4574-B389-B32EEA912ED1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8D178DDF-0ACD-48A8-B4B9-AD111D7305D1}
+	EndGlobalSection
+EndGlobal

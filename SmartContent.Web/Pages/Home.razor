@@ -1,0 +1,58 @@
+﻿@page "/"
+
+@inject ContentAnalyzerService ContentAnalyzerService
+<PageTitle>Chat Bot</PageTitle>
+
+<h1 style="text-align:center;margin-bottom:24px;">Smart Content Aanalyzer</h1>
+
+<div class="chat-container">
+	<div class="chat-history">
+		@foreach (var message in messages)
+		{
+			<div class="chat-message @(message.Author == "Bot" ? "bot" : "you")">
+				<span class="chat-author @(message.Author == "Bot" ? "bot" : "")">@message.Author:</span>
+				<span class="chat-text">@message.Text</span>
+			</div>
+		}
+	</div>
+	<div class="chat-input">
+		<input @bind="userInput" @bind:event="oninput" placeholder="Type your message..." />
+		<button @onclick="SendMessage">Send</button>
+	</div>
+</div>
+
+@code {
+	private string userInput = string.Empty;
+
+	private List<ChatMessage> messages = new()
+	{
+		new ChatMessage { Author = "Smart Content Manager", Text = "Please paste your content." }
+	};
+
+	private async Task SendMessage()
+	{
+		if (!string.IsNullOrWhiteSpace(userInput))
+		{
+			messages.Add(new ChatMessage { Author = "You", Text = userInput });
+			AnalysisResult result = await ContentAnalyzerService.AnalyzeContentAsync(new ContentRequest(userInput));
+			var responseText = @"
+
+Sentiment Analysis: " + result.sentiment + @"
+key Phrases: " + result.keyPhrases + @"
+key Personally Identifiable: " + result.piiEntities + @"
+Named Entities: " + string.Join(", ", result.namedEntities) + @"
+
+";
+			
+			messages.Add(new ChatMessage { Author = "Smart Content Manager", Text = responseText });
+			userInput = string.Empty;
+		}
+	}
+
+	private class ChatMessage
+	{
+		public string Author { get; set; } = "";
+		public string Text { get; set; } = "";
+	}
+}
+
